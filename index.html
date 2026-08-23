@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bayt Journey — Your Journey to the Sacred House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{
+  --emerald-950:#0a2e22;
+  --emerald-900:#0e3d2c;
+  --emerald-800:#154f39;
+  --emerald-700:#1d6b4a;
+  --emerald-600:#2a8560;
+  --gold-500:#c9a862;
+  --gold-400:#d8bd82;
+  --gold-300:#e8dcb8;
+  --ivory:#f8f5ee;
+  --ivory-2:#f1ece0;
+  --ink:#16211b;
+  --ink-soft:#4a564e;
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--ivory);color:var(--ink);}
+.font-display{font-family:'Fraunces',serif;}
+.font-script{font-family:'Cormorant Garamond',serif;}
+::selection{background:var(--gold-400);color:var(--emerald-950);}
+.arch{border-radius:999px 999px 0 0;}
+.arch-frame{clip-path: path('M0,300 L0,110 C0,49 55,0 130,0 C205,0 260,49 260,110 L260,300 Z');}
+.divider-arch::before{
+  content:"";
+  display:block;
+  height:36px;
+  background:
+    radial-gradient(circle at 18px 0, transparent 18px, var(--ivory) 19px) 0 -18px/36px 36px repeat-x;
+}
+.divider-arch-up::before{
+  content:"";
+  display:block;
+  height:36px;
+  background:
+    radial-gradient(circle at 18px 36px, transparent 18px, var(--emerald-950) 19px) 0 18px/36px 36px repeat-x;
+}
+.card-shadow{box-shadow:0 1px 2px rgba(10,46,34,.06), 0 12px 32px -12px rgba(10,46,34,.18);}
+.card-shadow:hover{box-shadow:0 4px 8px rgba(10,46,34,.08), 0 24px 48px -16px rgba(10,46,34,.28);}
+.transition-base{transition:all .25s cubic-bezier(.4,0,.2,1);}
+.gold-underline{position:relative;}
+.gold-underline::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:36px;background:var(--gold-500);}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:600;color:var(--gold-500);}
+.btn-primary{background:var(--gold-500);color:var(--emerald-950);font-weight:600;transition:all .2s;}
+.btn-primary:hover{background:var(--gold-400);transform:translateY(-1px);}
+.btn-outline{border:1.5px solid var(--ivory);color:var(--ivory);font-weight:600;transition:all .2s;}
+.btn-outline:hover{background:rgba(255,255,255,.08);}
+.btn-emerald{background:var(--emerald-800);color:var(--ivory);font-weight:600;transition:all .2s;}
+.btn-emerald:hover{background:var(--emerald-700);}
+input,select,textarea{font-family:'Inter',sans-serif;}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--emerald-600);outline-offset:1px;}
+.tab-active{background:var(--emerald-900);color:var(--ivory);}
+.tab-inactive{background:transparent;color:var(--ink-soft);}
+.step-dot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;}
+.step-active{background:var(--emerald-900);color:var(--ivory);}
+.step-done{background:var(--gold-500);color:var(--emerald-950);}
+.step-pending{background:var(--ivory-2);color:var(--ink-soft);border:1px solid #e2dccb;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.fade-up{animation:fadeUp .5s ease both;}
+.hero-bg{
+  background:
+    radial-gradient(ellipse 900px 500px at 80% -10%, rgba(201,168,98,.18), transparent 60%),
+    linear-gradient(180deg, var(--emerald-950), var(--emerald-900) 55%, var(--emerald-800));
+}
+.pattern-dots{background-image:radial-gradient(rgba(232,220,184,.35) 1px, transparent 1px);background-size:18px 18px;}
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-thumb{background:var(--emerald-700);border-radius:8px;}
+a{cursor:pointer;}
+.line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.line-clamp-3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.badge{font-size:.68rem;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:999px;}
+@media (prefers-reduced-motion: reduce){.fade-up{animation:none;}}
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ============ NAVBAR ============ -->
+<header id="navbar" class="sticky top-0 z-50 backdrop-blur border-b transition-base">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between h-[68px]">
+    <a data-nav="home" class="flex items-center gap-2.5 shrink-0">
+      <svg width="30" height="30" viewBox="0 0 40 40" fill="none">
+        <path d="M20 3C13 3 8 11 8 19C8 24 8 30 8 36H32C32 30 32 24 32 19C32 11 27 3 20 3Z" fill="none" stroke="#c9a862" stroke-width="2"/>
+        <circle cx="20" cy="16" r="2" fill="#c9a862"/>
+      </svg>
+      <span id="brand-text" class="font-display text-xl tracking-tight">Bayt Journey</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-7 text-[14.5px] font-medium" id="nav-links"></nav>
+    <div class="hidden lg:flex items-center gap-3">
+      <a data-nav="login" class="text-[14.5px] font-semibold px-4 py-2" id="nav-login">Log In</a>
+      <a data-nav="packages" class="btn-primary text-[14.5px] px-5 py-2.5 rounded-lg">Book Now</a>
+    </div>
+    <button id="hamburger" class="lg:hidden p-2" onclick="toggleMobileMenu()">
+      <svg id="ham-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden lg:hidden border-t bg-[var(--ivory)] px-5 py-4 space-y-1"></div>
+</header>
+
+<main id="app"></main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-[var(--emerald-950)] text-[var(--ivory)] pt-16 pb-8 mt-0">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="grid md:grid-cols-5 gap-10 pb-12 border-b border-white/10">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2.5 mb-4">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><path d="M20 3C13 3 8 11 8 19C8 24 8 30 8 36H32C32 30 32 24 32 19C32 11 27 3 20 3Z" fill="none" stroke="#c9a862" stroke-width="2"/><circle cx="20" cy="16" r="2" fill="#c9a862"/></svg>
+          <span class="font-display text-lg">Bayt Journey</span>
+        </div>
+        <p class="font-script text-2xl text-[var(--gold-300)] mb-4">Your Journey to the Sacred House</p>
+        <p class="text-sm text-white/60 max-w-xs leading-relaxed">A dedicated Umrah travel partner bringing together packages, flights, hotels and transportation in one considered booking experience.</p>
+        <div class="flex gap-3 mt-6">
+          <a class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[var(--gold-500)] hover:text-[var(--emerald-950)] transition-base text-xs font-bold">FB</a>
+          <a class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[var(--gold-500)] hover:text-[var(--emerald-950)] transition-base text-xs font-bold">IG</a>
+          <a class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[var(--gold-500)] hover:text-[var(--emerald-950)] transition-base text-xs font-bold">X</a>
+          <a class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[var(--gold-500)] hover:text-[var(--emerald-950)] transition-base text-xs font-bold">WA</a>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow mb-4">Explore</p>
+        <div class="space-y-2.5 text-sm text-white/70">
+          <a data-nav="about" class="block hover:text-[var(--gold-400)]">About Us</a>
+          <a data-nav="packages" class="block hover:text-[var(--gold-400)]">Umrah Packages</a>
+          <a data-nav="hotels" class="block hover:text-[var(--gold-400)]">Hotels</a>
+          <a data-nav="flights" class="block hover:text-[var(--gold-400)]">Flights</a>
+          <a data-nav="transport" class="block hover:text-[var(--gold-400)]">Transport</a>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow mb-4">Support</p>
+        <div class="space-y-2.5 text-sm text-white/70">
+          <a data-nav="guide" class="block hover:text-[var(--gold-400)]">Umrah Guide</a>
+          <a data-nav="faq" class="block hover:text-[var(--gold-400)]">FAQ</a>
+          <a data-nav="support" class="block hover:text-[var(--gold-400)]">Contact</a>
+          <a data-nav="terms" class="block hover:text-[var(--gold-400)]">Terms &amp; Conditions</a>
+          <a data-nav="privacy" class="block hover:text-[var(--gold-400)]">Privacy Policy</a>
+          <a data-nav="cancellation" class="block hover:text-[var(--gold-400)]">Cancellation Policy</a>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow mb-4">Reach Us</p>
+        <div class="space-y-2.5 text-sm text-white/70">
+          <p>+92 300 1234567</p>
+          <p>hello@baytjourney.com</p>
+          <p>Available 24/7 during travel season</p>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 text-xs text-white/40">
+      <p>© 2026 Bayt Journey. All rights reserved. Demo platform — no real bookings or payments are processed.</p>
+      <p>Built with care for the pilgrim's journey.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" class="fixed bottom-6 right-6 z-[999] hidden"></div>
+
+<script>
+/* ================= DATA ================= */
+const NAV_ITEMS = [
+  {id:'home', label:'Home'},
+  {id:'packages', label:'Umrah Packages'},
+  {id:'flights', label:'Flights'},
+  {id:'hotels', label:'Hotels'},
+  {id:'transport', label:'Transport'},
+  {id:'guide', label:'Umrah Guide'},
+  {id:'about', label:'About'},
+  {id:'support', label:'Contact'},
+];
+
+const IMG = {
+  // Holy-site imagery: each package card gets its own image.
+  heroKaaba:'https://www.holyhajjnumrah.com/images/masjid-al-haram.webp',
+  kaaba1:'https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=85',
+  kaaba2:'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85',
+  kaaba3:'https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=1200&q=85',
+  madinah1:'https://images.unsplash.com/photo-1575101261474-5cb5653bb416?auto=format&fit=crop&w=1200&q=85',
+  madinah2:'https://images.unsplash.com/photo-1572358899655-f63ece97bfa5?auto=format&fit=crop&w=1200&q=85',
+  customUmrah:'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1200&q=85',
+  hotel1:'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900&q=80',
+  hotel2:'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=900&q=80',
+  hotel3:'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900&q=80',
+  hotel4:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=900&q=80',
+  plane1:'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80',
+  van1:'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=900&q=80',
+  bus1:'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=900&q=80',
+  suv1:'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900&q=80',
+};
+
+const PACKAGES = [
+  {id:'p1', name:'Umrah Express', days:1, category:'1 Day Umrah', price:180, currency:'USD', makkahHotel:'Anjum Hotel Makkah', madinahHotel:'—', rating:4, flights:false, transport:true, meals:'None', img:IMG.kaaba1, features:['Airport pickup & drop','Ziyarah of Makkah sites','English/Urdu speaking guide'], summary:'A focused same-day Umrah visit for travellers already in the Kingdom, with guided rites and local transport included.'},
+  {id:'p2', name:'Umrah Essentials', days:3, category:'3 Days Umrah', price:520, currency:'USD', makkahHotel:'Elaf Kinda Hotel', madinahHotel:'—', rating:4, flights:false, transport:true, meals:'Breakfast', img:IMG.kaaba2, features:['3 nights in Makkah','Daily breakfast','Guided Umrah rites','24/7 support desk'], summary:'A short, well-paced Umrah for those with limited time — comfortable stay steps from Masjid al-Haram.'},
+  {id:'p3', name:'Sacred Path', days:7, category:'7 Days Umrah', price:1150, currency:'USD', makkahHotel:'Swissotel Al Maqam Makkah', madinahHotel:'Anwar Al Madinah Mövenpick', rating:5, flights:true, transport:true, meals:'Half Board', img:IMG.kaaba3, features:['4 nights Makkah + 3 nights Madinah','Return international flights','Half-board meals','Inter-city transport','Ziyarah tours in both cities'], summary:'Our most popular package — a balanced week between the two holy cities with flights and transfers fully arranged.'},
+  {id:'p4', name:'Noble Journey', days:15, category:'15 Days Umrah', price:2280, currency:'USD', makkahHotel:'Fairmont Makkah Clock Royal Tower', madinahHotel:'The Oberoi Madinah', rating:5, flights:true, transport:true, meals:'Full Board', img:IMG.madinah1, features:['8 nights Makkah + 7 nights Madinah','Return flights, business-lounge access on request','Full board dining','Private transport throughout','Extended Ziyarah program'], summary:'A deeper, unhurried pilgrimage across two weeks, staying in premium hotels overlooking the Haram.'},
+  {id:'p5', name:'Grand Pilgrimage', days:30, category:'30 Days Umrah', price:3950, currency:'USD', makkahHotel:'Raffles Makkah Palace', madinahHotel:'Anwar Al Madinah Mövenpick', rating:5, flights:true, transport:true, meals:'Full Board', img:IMG.madinah2, features:['A full month across Makkah & Madinah','Return flights + VIP fast-track','Full board, five-star hotels','Dedicated private vehicle & driver','Scholar-led daily learning circles'], summary:'For those seeking an extended, immersive month of worship and reflection in the holiest cities.'},
+  {id:'p6', name:'Tailored Umrah', days:0, category:'Custom Umrah Package', price:0, currency:'USD', makkahHotel:'Your choice', madinahHotel:'Your choice', rating:0, flights:true, transport:true, meals:'Flexible', img:IMG.customUmrah, features:['Choose your own duration','Pick hotels & room types','Flexible flight class','Custom Ziyarah itinerary'], summary:'Tell us your dates, budget and preferences — our travel consultants will build a package around you.'},
+];
+
+const HOTELS = [
+  {id:'h1', name:'Swissotel Al Maqam Makkah', city:'Makkah', rating:5, distance:'80m from Haram', room:'Deluxe Haram View', facilities:['Free WiFi','Haram View','Breakfast Included','24h Front Desk'], price:210, img:IMG.hotel1, desc:'Steps from Masjid al-Haram with rooms offering direct views of the Kaaba, this hotel blends five-star comfort with unmatched proximity to the holy site.'},
+  {id:'h2', name:'Fairmont Makkah Clock Royal Tower', city:'Makkah', rating:5, distance:'Adjacent to Haram', room:'Executive Suite', facilities:['Free WiFi','Kaaba View','Multiple Restaurants','Executive Lounge'], price:340, img:IMG.hotel2, desc:'An iconic tower directly above the Grand Mosque, offering panoramic views of the Kaaba and elevated service throughout your stay.'},
+  {id:'h3', name:'Elaf Kinda Hotel', city:'Makkah', rating:4, distance:'250m from Haram', room:'Standard Twin', facilities:['Free WiFi','Shuttle Service','Breakfast Included'], price:130, img:IMG.hotel3, desc:'A comfortable, value-driven stay a short walk from the Haram, well suited to travellers who want convenience without the premium price tag.'},
+  {id:'h4', name:'Anwar Al Madinah Mövenpick', city:'Madinah', rating:5, distance:'50m from Haram', room:'Deluxe Room', facilities:['Free WiFi','Haram View','Full Board Option','Spa'], price:220, img:IMG.hotel4, desc:'Overlooking Masjid an-Nabawi, this hotel pairs warm hospitality with immediate access to the Prophet\'s Mosque.'},
+  {id:'h5', name:'The Oberoi Madinah', city:'Madinah', rating:5, distance:'Adjacent to Haram', room:'Prophet\'s Mosque View Suite', facilities:['Free WiFi','Mosque View','Fine Dining','Butler Service'], price:380, img:IMG.hotel1, desc:'Refined, quiet luxury directly facing Masjid an-Nabawi — considered among the finest stays in the city.'},
+  {id:'h6', name:'Dar Al Taqwa Hotel', city:'Madinah', rating:4, distance:'180m from Haram', room:'Standard Double', facilities:['Free WiFi','Breakfast Included','Family Rooms'], price:115, img:IMG.hotel2, desc:'A well-run, family-friendly hotel a short stroll from the Prophet\'s Mosque, popular with returning pilgrims.'},
+];
+
+const AIRLINES = ['Saudia','Emirates','Qatar Airways','Pakistan International','Turkish Airlines','Etihad'];
+function genFlights(from, to){
+  return AIRLINES.slice(0,5).map((al,i)=>({
+    id:'f'+i, airline:al, from, to,
+    dep: `${String(6+i*2).padStart(2,'0')}:${i%2?'15':'40'}`,
+    arr: `${String(11+i*2).padStart(2,'0')}:${i%2?'05':'30'}`,
+    duration: `${4+i}h ${15+i*5}m`,
+    stops: i===0? 'Non-stop': i%2===0? '1 Stop':'Non-stop',
+    price: 410 + i*65,
+    cls: i<3?'Economy':'Business'
+  }));
+}
+
+const TRANSPORT = [
+  {id:'t1', route:'Airport → Makkah', type:'Private Vehicle (Sedan)', capacity:'1–3 passengers', price:55, img:IMG.suv1},
+  {id:'t2', route:'Airport → Makkah', type:'Family Vehicle (Van)', capacity:'4–7 passengers', price:85, img:IMG.van1},
+  {id:'t3', route:'Makkah → Madinah', type:'Private Vehicle (SUV)', capacity:'1–4 passengers', price:120, img:IMG.suv1},
+  {id:'t4', route:'Makkah → Madinah', type:'Group Bus', capacity:'Up to 45 passengers', price:35, img:IMG.bus1},
+  {id:'t5', route:'Madinah → Airport', type:'Private Vehicle (Sedan)', capacity:'1–3 passengers', price:55, img:IMG.suv1},
+  {id:'t6', route:'Madinah → Airport', type:'Family Vehicle (Van)', capacity:'4–7 passengers', price:85, img:IMG.van1},
+];
+
+const REVIEWS = [
+  {name:'Ahmed R.', city:'Manchester, UK', text:'Every detail was handled with care — from the airport pickup to the Haram-view room. It let us focus entirely on our worship.', rating:5},
+  {name:'Fatima S.', city:'Toronto, Canada', text:'Our 15-day package was seamless. The Madinah hotel overlooking the mosque made the whole trip unforgettable.', rating:5},
+  {name:'Yusuf K.', city:'Lahore, Pakistan', text:'Clear communication at every step and a support team that actually answered quickly. Highly recommend for first-timers.', rating:4},
+];
+
+const FAQS = {
+  'Umrah Packages':[
+    {q:'What is included in an Umrah package?', a:'Depending on the package selected, inclusions can cover accommodation, transportation, meals and guided Ziyarah tours. Each package page lists exactly what is included and excluded.'},
+    {q:'Can I customise a package?', a:'Yes. Choose "Custom Umrah Package" and one of our travel consultants will build an itinerary around your dates, budget and hotel preferences.'},
+  ],
+  'Booking':[
+    {q:'How do I book a package?', a:'Select a package, review the details, then follow the guided booking flow to enter traveller details, choose your hotel and transport, and review before confirming.'},
+    {q:'Can I book for a group?', a:'Yes, group bookings are supported — add traveller details for each member during the booking flow.'},
+  ],
+  'Flights':[
+    {q:'Are the flights shown real-time availability?', a:'This is a demo platform. Flight listings use realistic sample data and are not connected to a live airline inventory yet.'},
+  ],
+  'Hotels':[
+    {q:'How is distance from the Haram measured?', a:'Distances shown are approximate walking distances from the hotel entrance to the nearest gate of the respective mosque.'},
+  ],
+  'Cancellation':[
+    {q:'What is the cancellation policy?', a:'Cancellation terms vary by package and are outlined on our Cancellation Policy page and again at checkout before you confirm payment.'},
+  ],
+  'Payments':[
+    {q:'Is payment processed immediately?', a:'This demo uses a simulated checkout flow. No real payment is captured until a live payment gateway is connected.'},
+  ],
+  'Documents':[
+    {q:'What documents do I need?', a:'A valid passport (with at least 6 months validity), your Umrah visa, and proof of vaccination where required by current regulations.'},
+  ],
+  'Transportation':[
+    {q:'Is transport between cities included?', a:'Some packages include inter-city transport; others let you add it separately from the Transport page.'},
+  ],
+};
+
+/* ================= STATE ================= */
+let state = {
+  route:'home',
+  params:{},
+  user:null,
+  mobileMenuOpen:false,
+  booking:{step:1, packageId:null, travellers:[{fullName:'',dob:'',nationality:'',passport:'',phone:'',email:''}], travelDate:'', hotelChoice:'', roomType:'', transport:'', paymentMethod:'card'},
+  flightSearch:{from:'Karachi', to:'Jeddah', tripType:'round', results:null},
+  bookingsDB: [
+    {id:'BJ-10234', pkg:'Sacred Path', dates:'12–19 Oct 2026', hotel:'Swissotel Al Maqam Makkah', flight:'Saudia SV-732', status:'Confirmed', payment:'Paid'},
+    {id:'BJ-10198', pkg:'Umrah Essentials', dates:'02–05 Sep 2026', hotel:'Elaf Kinda Hotel', flight:'—', status:'Pending', payment:'Awaiting Payment'},
+  ],
+  adminPackages: JSON.parse(JSON.stringify(PACKAGES)),
+};
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.innerHTML = `<div class="fade-up bg-[var(--emerald-950)] text-[var(--ivory)] px-5 py-3.5 rounded-xl card-shadow text-sm font-medium flex items-center gap-2">
+    <span style="color:var(--gold-400)">●</span> ${msg}</div>`;
+  t.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>t.classList.add('hidden'), 2800);
+}
+
+/* ================= ROUTER ================= */
+function navigate(route, params={}){
+  state.route = route; state.params = params; state.mobileMenuOpen=false;
+  window.scrollTo({top:0, behavior:'instant'});
+  render();
+}
+window.addEventListener('DOMContentLoaded', ()=>{ buildNav(); render(); });
+
+function buildNav(){
+  document.getElementById('nav-links').innerHTML = NAV_ITEMS.map(n=>
+    `<a data-nav="${n.id}" class="hover:text-[var(--gold-500)] transition-base">${n.label}</a>`).join('');
+  document.getElementById('mobile-menu').innerHTML = NAV_ITEMS.map(n=>
+    `<a data-nav="${n.id}" class="block py-2.5 text-[15px] font-medium border-b border-black/5">${n.label}</a>`).join('') +
+    `<a data-nav="login" class="block py-2.5 text-[15px] font-semibold">Log In</a>
+     <a data-nav="packages" class="btn-primary block text-center mt-3 py-3 rounded-lg">Book Now</a>`;
+  document.body.addEventListener('click', (e)=>{
+    const navEl = e.target.closest('[data-nav]');
+    if(navEl){ e.preventDefault(); navigate(navEl.getAttribute('data-nav')); return; }
+    const actEl = e.target.closest('[data-action]');
+    if(actEl){ e.preventDefault(); handleAction(actEl); }
+  });
+}
+function toggleMobileMenu(){
+  state.mobileMenuOpen = !state.mobileMenuOpen;
+  document.getElementById('mobile-menu').classList.toggle('hidden', !state.mobileMenuOpen);
+}
+
+function handleAction(el){
+  const action = el.getAttribute('data-action');
+  const id = el.getAttribute('data-id');
+  switch(action){
+    case 'view-package': navigate('package-detail', {id}); break;
+    case 'book-package': state.booking = {...state.booking, step:1, packageId:id}; navigate('booking', {id}); break;
+    case 'view-hotel': navigate('hotel-detail', {id}); break;
+    case 'book-hotel': toast('Hotel added to a new booking — continue in the booking flow.'); navigate('booking',{id:null, hotel:id}); break;
+    case 'select-flight': toast('Flight selected — added to your itinerary.'); break;
+    case 'book-transport': toast('Transport option reserved for your itinerary.'); break;
+    case 'search-flights': doFlightSearch(); break;
+    case 'search-home': navigate('packages'); break;
+    case 'booking-next': bookingNext(); break;
+    case 'booking-back': bookingBack(); break;
+    case 'booking-confirm': confirmBooking(); break;
+    case 'login-submit': navigate('dashboard'); toast('Welcome back!'); break;
+    case 'signup-submit': navigate('dashboard'); toast('Account created — welcome to Bayt Journey.'); break;
+    case 'admin-delete-pkg': state.adminPackages = state.adminPackages.filter(p=>p.id!==id); render(); toast('Package deleted.'); break;
+    case 'admin-add-pkg': toast('New package draft added — edit its details below.'); addDemoPackage(); break;
+    case 'faq-toggle': el.parentElement.classList.toggle('open'); render(false); break;
+    case 'add-traveller': state.booking.travellers.push({fullName:'',dob:'',nationality:'',passport:'',phone:'',email:''}); render(); break;
+    case 'go-dashboard-tab': navigate('dashboard', {tab:id}); break;
+    case 'go-admin-tab': navigate('admin', {tab:id}); break;
+    case 'swap-flight': [state.flightSearch.from, state.flightSearch.to] = [state.flightSearch.to, state.flightSearch.from]; render(); break;
+  }
+}
+
+function addDemoPackage(){
+  const n = state.adminPackages.length+1;
+  state.adminPackages.push({id:'p_new'+n, name:'New Draft Package', days:5, category:'Custom Umrah Package', price:900, currency:'USD', makkahHotel:'TBD', madinahHotel:'TBD', rating:0, flights:false, transport:false, meals:'TBD', img:IMG.kaaba1, features:[], summary:'Draft package — edit details.'});
+  render();
+}
+
+/* ================= NAVBAR HIGHLIGHT ================= */
+function refreshNavbarStyle(){
+  const nav = document.getElementById('navbar');
+  const dark = state.route==='home';
+  nav.style.background = dark ? 'rgba(10,46,34,0.72)' : 'rgba(248,245,238,0.9)';
+  nav.style.borderColor = dark ? 'rgba(255,255,255,0.08)' : 'rgba(10,46,34,0.08)';
+  nav.style.color = dark ? '#f8f5ee' : '#16211b';
+  document.getElementById('brand-text').style.color = dark ? '#f8f5ee' : '#16211b';
+  document.getElementById('nav-login').style.color = dark ? '#f8f5ee' : '#16211b';
+  document.querySelectorAll('#nav-links a').forEach(a=> a.style.color = dark? '#f8f5ee':'#16211b');
+}
+
+/* ================= HELPERS ================= */
+function stars(n){ return '★'.repeat(n)+'☆'.repeat(5-n); }
+function money(n){ return '$'+Number(n).toLocaleString(); }
+
+/* ================= RENDER ================= */
+function render(scroll=true){
+  const app = document.getElementById('app');
+  const routes = {
+    home: pageHome, packages: pagePackages, 'package-detail': pagePackageDetail,
+    hotels: pageHotels, 'hotel-detail': pageHotelDetail, flights: pageFlights,
+    transport: pageTransport, booking: pageBooking, dashboard: pageDashboard,
+    admin: pageAdmin, login: pageLogin, signup: pageSignup, support: pageSupport,
+    faq: pageFaq, guide: pageGuide, about: pageAbout, terms: pageLegal, privacy: pageLegal, cancellation: pageLegal,
+  };
+  const fn = routes[state.route] || pageHome;
+  app.innerHTML = `<div class="fade-up">${fn()}</div>`;
+  refreshNavbarStyle();
+}
+
+/* ================= HOME ================= */
+function pageHome(){
+  return `
+  <section class="relative overflow-hidden pt-20 pb-32 lg:pt-28 lg:pb-44 min-h-[620px] lg:min-h-[680px]" style="background-image:linear-gradient(90deg,rgba(5,39,29,.95) 0%,rgba(5,39,29,.82) 45%,rgba(5,39,29,.38) 78%,rgba(5,39,29,.18) 100%),url('${IMG.heroKaaba}');background-size:cover;background-position:center;">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+      <div class="max-w-2xl">
+        <p class="eyebrow mb-5 text-[var(--gold-400)]">Umrah • Flights • Hotels • Transport</p>
+        <h1 class="font-display text-[var(--ivory)] text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] mb-6">Your Journey to the <span class="font-script italic text-[var(--gold-300)]" style="font-style:italic">Sacred House</span> Starts Here</h1>
+        <p class="text-white/80 text-lg mb-9 max-w-lg leading-relaxed">Book Umrah packages, flights, hotels and transportation — all in one place.</p>
+        <div class="flex flex-wrap gap-4">
+          <a data-nav="packages" class="btn-primary px-7 py-3.5 rounded-lg text-[15px]">Explore Umrah Packages</a>
+          <a data-nav="booking" class="btn-outline px-7 py-3.5 rounded-lg text-[15px]">Book Your Journey</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH WIDGET -->
+  <section class="max-w-6xl mx-auto px-5 lg:px-8 -mt-16 lg:-mt-20 relative z-20">
+    <div class="bg-white rounded-2xl card-shadow p-6 lg:p-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-6 gap-4">
+        <div class="lg:col-span-1"><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Departure City</label>
+          <input value="Karachi" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"></div>
+        <div class="lg:col-span-1"><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Destination</label>
+          <input value="Jeddah / Madinah" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"></div>
+        <div class="lg:col-span-1"><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Departure Date</label>
+          <input type="date" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"></div>
+        <div class="lg:col-span-1"><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Return Date</label>
+          <input type="date" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"></div>
+        <div class="lg:col-span-1"><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Travellers</label>
+          <select class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"><option>1 Traveller</option><option>2 Travellers</option><option>Family (4+)</option></select></div>
+        <div class="lg:col-span-1 flex items-end"><button data-action="search-home" class="btn-emerald w-full py-2.5 rounded-lg text-sm">Search</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK CATEGORIES -->
+  <section class="max-w-6xl mx-auto px-5 lg:px-8 mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+    ${[['🕋','Umrah Packages','packages'],['✈️','Flights','flights'],['🏨','Hotels','hotels'],['🚐','Transportation','transport']].map(c=>`
+      <a data-nav="${c[2]}" class="group bg-white rounded-xl border border-[#eee6d2] p-6 text-center card-shadow transition-base">
+        <div class="text-3xl mb-2">${c[0]}</div>
+        <div class="font-semibold text-sm">${c[1]}</div>
+      </a>`).join('')}
+  </section>
+
+  <!-- POPULAR PACKAGES -->
+  <section class="max-w-7xl mx-auto px-5 lg:px-8 mt-24">
+    <div class="flex items-end justify-between mb-8">
+      <div><p class="eyebrow mb-2">Curated Journeys</p><h2 class="font-display text-3xl gold-underline pb-2">Popular Umrah Packages</h2></div>
+      <a data-nav="packages" class="text-sm font-semibold hidden sm:block">View all →</a>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">${PACKAGES.slice(2,5).map(packageCard).join('')}</div>
+  </section>
+
+  <!-- MAKKAH / MADINAH HOTELS -->
+  <section class="max-w-7xl mx-auto px-5 lg:px-8 mt-24">
+    <p class="eyebrow mb-2">Where You'll Stay</p><h2 class="font-display text-3xl gold-underline pb-2 mb-8">Makkah &amp; Madinah Hotels</h2>
+    <div class="grid md:grid-cols-4 gap-5">${HOTELS.slice(0,4).map(hotelCard).join('')}</div>
+  </section>
+
+  <!-- FLIGHTS + TRANSPORT PROMO -->
+  <section class="max-w-7xl mx-auto px-5 lg:px-8 mt-24 grid lg:grid-cols-2 gap-6">
+    <div class="rounded-2xl overflow-hidden relative card-shadow group">
+      <img src="${IMG.plane1}" class="w-full h-64 object-cover group-hover:scale-105 transition-base"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-[var(--emerald-950)]/90 to-transparent flex flex-col justify-end p-7">
+        <h3 class="font-display text-white text-2xl mb-2">Flight Booking</h3>
+        <p class="text-white/70 text-sm mb-4 max-w-sm">Compare demo fares across major carriers flying into Jeddah and Madinah.</p>
+        <a data-nav="flights" class="btn-primary w-max px-5 py-2.5 rounded-lg text-sm">Search Flights</a>
+      </div>
+    </div>
+    <div class="rounded-2xl overflow-hidden relative card-shadow group">
+      <img src="${IMG.van1}" class="w-full h-64 object-cover group-hover:scale-105 transition-base"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-[var(--emerald-950)]/90 to-transparent flex flex-col justify-end p-7">
+        <h3 class="font-display text-white text-2xl mb-2">Transportation</h3>
+        <p class="text-white/70 text-sm mb-4 max-w-sm">Airport transfers and inter-city travel between Makkah and Madinah.</p>
+        <a data-nav="transport" class="btn-primary w-max px-5 py-2.5 rounded-lg text-sm">View Options</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="mt-28 bg-[var(--emerald-950)] py-20">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <p class="eyebrow text-[var(--gold-400)] mb-2">The Bayt Journey Standard</p>
+      <h2 class="font-display text-3xl text-white mb-12">Why Choose Bayt Journey?</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        ${[['Trusted Care','Every itinerary is built around comfort and peace of mind, from arrival to departure.'],
+           ['Haram-Close Stays','Hand-picked hotels within walking distance of both holy mosques.'],
+           ['All-in-One Booking','Packages, flights, hotels and transport arranged in a single, simple flow.'],
+           ['24/7 Support','A dedicated team reachable by phone, email and WhatsApp throughout your trip.']]
+          .map((f,i)=>`<div><div class="w-10 h-10 rounded-full border border-[var(--gold-500)] flex items-center justify-center text-[var(--gold-400)] font-display mb-4">${i+1}</div>
+          <h4 class="text-white font-semibold mb-2">${f[0]}</h4><p class="text-white/60 text-sm leading-relaxed">${f[1]}</p></div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="max-w-6xl mx-auto px-5 lg:px-8 mt-24">
+    <p class="eyebrow mb-2">Simple, Guided Process</p><h2 class="font-display text-3xl gold-underline pb-2 mb-10">How It Works</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      ${[['Choose a Package','Compare durations, hotels and prices.'],['Add Travellers','Enter passport and contact details.'],['Select Hotel & Transport','Pick your room type and travel between cities.'],['Confirm & Travel','Review your booking and receive confirmation.']]
+        .map((s,i)=>`<div class="bg-white rounded-xl p-6 border border-[#eee6d2] card-shadow">
+          <p class="font-script text-3xl text-[var(--gold-500)] mb-2">${String(i+1).padStart(2,'0')}</p>
+          <h4 class="font-semibold mb-1.5">${s[0]}</h4><p class="text-sm text-[var(--ink-soft)] leading-relaxed">${s[1]}</p></div>`).join('')}
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="max-w-7xl mx-auto px-5 lg:px-8 mt-24">
+    <p class="eyebrow mb-2">Traveller Voices</p><h2 class="font-display text-3xl gold-underline pb-2 mb-10">Customer Reviews</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      ${REVIEWS.map(r=>`<div class="bg-[var(--ivory-2)] rounded-xl p-6 border border-[#eee6d2]">
+        <p class="text-[var(--gold-500)] mb-3 text-sm">${stars(r.rating)}</p>
+        <p class="text-sm leading-relaxed text-[var(--ink)] mb-4">"${r.text}"</p>
+        <p class="text-sm font-semibold">${r.name}</p><p class="text-xs text-[var(--ink-soft)]">${r.city}</p>
+      </div>`).join('')}
+    </div>
+  </section>
+
+  <!-- GUIDE PREVIEW -->
+  <section class="max-w-6xl mx-auto px-5 lg:px-8 mt-24">
+    <div class="bg-white rounded-2xl border border-[#eee6d2] card-shadow p-8 lg:p-12 grid lg:grid-cols-2 gap-8 items-center">
+      <div>
+        <p class="eyebrow mb-2">For First-Time Pilgrims</p>
+        <h2 class="font-display text-2xl mb-4">The Bayt Journey Umrah Guide</h2>
+        <p class="text-sm text-[var(--ink-soft)] leading-relaxed mb-6">Step-by-step guidance on the rites of Umrah, what to pack, and what to expect — written to support, not replace, guidance from a qualified scholar.</p>
+        <a data-nav="guide" class="btn-emerald px-6 py-3 rounded-lg text-sm inline-block">Read the Guide</a>
+      </div>
+      <img src="${IMG.madinah1}" class="rounded-xl w-full h-56 object-cover"/>
+    </div>
+  </section>
+
+  <!-- FAQ PREVIEW -->
+  <section class="max-w-4xl mx-auto px-5 lg:px-8 mt-24">
+    <p class="eyebrow mb-2 text-center">Answers</p><h2 class="font-display text-3xl mb-10 text-center">Frequently Asked Questions</h2>
+    ${faqAccordion(FAQS['Booking'])}
+    <div class="text-center mt-6"><a data-nav="faq" class="text-sm font-semibold">View all FAQs →</a></div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="mt-28 hero-bg pattern-dots py-24 text-center relative overflow-hidden">
+    <div class="max-w-2xl mx-auto px-5 relative z-10">
+      <h2 class="font-display text-white text-3xl lg:text-4xl mb-5">Ready to Begin Your Journey?</h2>
+      <p class="text-white/70 mb-8">Let us take care of the details, so you can focus on what matters most.</p>
+      <a data-nav="packages" class="btn-primary px-8 py-3.5 rounded-lg inline-block">Explore Umrah Packages</a>
+    </div>
+  </section>
+  `;
+}
+
+function packageCard(p){
+  return `
+  <div class="bg-white rounded-2xl overflow-hidden border border-[#eee6d2] card-shadow transition-base flex flex-col">
+    <div class="relative h-48 overflow-hidden">
+      <img src="${p.img}" class="w-full h-full object-cover"/>
+      <span class="badge absolute top-3 left-3 bg-[var(--emerald-950)] text-[var(--gold-400)]">${p.category}</span>
+    </div>
+    <div class="p-5 flex flex-col flex-1">
+      <h3 class="font-display text-lg mb-1">${p.name}</h3>
+      <p class="text-xs text-[var(--ink-soft)] mb-3 line-clamp-2">${p.summary}</p>
+      <div class="text-xs text-[var(--ink-soft)] space-y-1 mb-4">
+        <p>🏨 Makkah: ${p.makkahHotel}</p>
+        ${p.madinahHotel!=='—' ? `<p>🏨 Madinah: ${p.madinahHotel}</p>`:''}
+        <p>${p.flights?'✈️ Flights included':'🚫 Flights not included'} · ${p.transport?'🚐 Transport included':'—'}</p>
+        <p>🍽️ Meals: ${p.meals}</p>
+      </div>
+      <div class="mt-auto flex items-center justify-between pt-3 border-t border-[#f0ead9]">
+        <div><p class="text-[10px] uppercase text-[var(--ink-soft)] tracking-wide">From</p><p class="font-display text-xl text-[var(--emerald-900)]">${p.price?money(p.price):'Custom'}</p></div>
+        <div class="flex gap-2">
+          <button data-action="view-package" data-id="${p.id}" class="text-xs font-semibold px-3 py-2 rounded-lg border border-[var(--emerald-900)]">Details</button>
+          <button data-action="book-package" data-id="${p.id}" class="btn-primary text-xs px-3 py-2 rounded-lg">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function hotelCard(h){
+  return `
+  <div class="bg-white rounded-xl overflow-hidden border border-[#eee6d2] card-shadow transition-base">
+    <div class="h-36 overflow-hidden"><img src="${h.img}" class="w-full h-full object-cover"/></div>
+    <div class="p-4">
+      <p class="text-[10px] font-semibold text-[var(--gold-500)] uppercase mb-1">${h.city} · ${h.distance}</p>
+      <h4 class="font-semibold text-sm mb-1 line-clamp-2">${h.name}</h4>
+      <p class="text-xs text-[var(--ink-soft)] mb-2">${stars(h.rating)}</p>
+      <div class="flex items-center justify-between">
+        <p class="font-display text-base text-[var(--emerald-900)]">${money(h.price)}<span class="text-[10px] text-[var(--ink-soft)] font-sans">/night</span></p>
+        <button data-action="view-hotel" data-id="${h.id}" class="text-xs font-semibold underline">View</button>
+      </div>
+    </div>
+  </div>`;
+}
+function faqAccordion(list){
+  return `<div class="space-y-3">${list.map((f,i)=>`
+    <div class="faq-item bg-white border border-[#eee6d2] rounded-xl p-5">
+      <button data-action="faq-toggle" class="w-full flex items-center justify-between text-left">
+        <span class="font-semibold text-sm pr-4">${f.q}</span><span class="text-[var(--gold-500)] text-lg">＋</span>
+      </button>
+      <p class="faq-a text-sm text-[var(--ink-soft)] mt-3 leading-relaxed hidden">${f.a}</p>
+    </div>`).join('')}</div>
+    <style>.faq-item.open .faq-a{display:block}.faq-item.open button span:last-child{transform:rotate(45deg);display:inline-block}</style>`;
+}
+
+/* ================= PACKAGES LIST ================= */
+function pagePackages(){
+  return `
+  <section class="pt-14 pb-8 bg-[var(--emerald-950)]">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <p class="eyebrow text-[var(--gold-400)] mb-2">All Journeys</p>
+      <h1 class="font-display text-white text-3xl lg:text-4xl">Umrah Packages</h1>
+      <p class="text-white/60 text-sm mt-2 max-w-xl">Compare durations, hotels and inclusions to find the journey that fits your time and budget.</p>
+    </div>
+  </section>
+  <section class="max-w-7xl mx-auto px-5 lg:px-8 mt-10 grid lg:grid-cols-4 gap-8">
+    <aside class="lg:col-span-1 space-y-6">
+      <div class="bg-white rounded-xl border border-[#eee6d2] p-5">
+        <h4 class="font-semibold text-sm mb-3">Duration</h4>
+        <div class="space-y-2 text-sm text-[var(--ink-soft)]">
+          ${['1 Day','3 Days','7 Days','15 Days','30 Days','Custom'].map(d=>`<label class="flex items-center gap-2"><input type="checkbox">${d}</label>`).join('')}
+        </div>
+      </div>
+      <div class="bg-white rounded-xl border border-[#eee6d2] p-5">
+        <h4 class="font-semibold text-sm mb-3">Price Range</h4>
+        <input type="range" min="150" max="4000" class="w-full accent-[var(--emerald-800)]">
+        <p class="text-xs text-[var(--ink-soft)] mt-2">Up to $4,000</p>
+      </div>
+      <div class="bg-white rounded-xl border border-[#eee6d2] p-5">
+        <h4 class="font-semibold text-sm mb-3">Hotel Rating</h4>
+        <div class="flex gap-2">${[3,4,5].map(r=>`<span class="text-xs border border-[#e2dccb] rounded-full px-3 py-1.5">${r}★+</span>`).join('')}</div>
+      </div>
+      <div class="bg-white rounded-xl border border-[#eee6d2] p-5 space-y-2">
+        <h4 class="font-semibold text-sm mb-1">Include</h4>
+        <label class="flex items-center gap-2 text-sm text-[var(--ink-soft)]"><input type="checkbox">Flights included</label>
+        <label class="flex items-center gap-2 text-sm text-[var(--ink-soft)]"><input type="checkbox">Transport included</label>
+      </div>
+    </aside>
+    <div class="lg:col-span-3 grid sm:grid-cols-2 gap-6 mb-24">
+      ${PACKAGES.map(packageCard).join('')}
+    </div>
+  </section>`;
+}
+
+/* ================= PACKAGE DETAIL ================= */
+function pagePackageDetail(){
+  const p = PACKAGES.find(x=>x.id===state.params.id) || PACKAGES[2];
+  return `
+  <section class="relative h-[380px]">
+    <img src="${p.img}" class="w-full h-full object-cover"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-[var(--emerald-950)] via-[var(--emerald-950)]/40 to-transparent"></div>
+    <div class="absolute bottom-0 left-0 right-0 max-w-7xl mx-auto px-5 lg:px-8 pb-8">
+      <span class="badge bg-[var(--gold-500)] text-[var(--emerald-950)] mb-3 inline-block">${p.category}</span>
+      <h1 class="font-display text-white text-3xl lg:text-4xl">${p.name}</h1>
+    </div>
+  </section>
+  <section class="max-w-7xl mx-auto px-5 lg:px-8 mt-10 grid lg:grid-cols-3 gap-10 mb-24">
+    <div class="lg:col-span-2 space-y-10">
+      <p class="text-[var(--ink-soft)] leading-relaxed">${p.summary}</p>
+
+      <div>
+        <h3 class="font-display text-xl mb-4">Detailed Itinerary</h3>
+        <div class="space-y-3">
+          ${(p.days>0? Array.from({length:Math.min(p.days,6)}):[1,2,3]).map((_,i)=>`
+          <div class="flex gap-4 bg-white border border-[#eee6d2] rounded-lg p-4">
+            <div class="step-dot step-done shrink-0">${i+1}</div>
+            <div><p class="font-semibold text-sm">Day ${i+1}${p.days>6 && i===5?' – '+p.days:''}</p>
+            <p class="text-xs text-[var(--ink-soft)] mt-1">${i===0?'Arrival, transfer to hotel, Umrah rites begin.':i%2?'Rest, personal worship, optional guided Ziyarah tour.':'Guided visit to historic sites and continued prayer at the Haram.'}</p></div>
+          </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div class="bg-white border border-[#eee6d2] rounded-xl p-5">
+          <h4 class="font-semibold text-sm mb-2">🏨 Makkah Hotel</h4>
+          <p class="text-sm text-[var(--ink-soft)]">${p.makkahHotel}</p>
+        </div>
+        <div class="bg-white border border-[#eee6d2] rounded-xl p-5">
+          <h4 class="font-semibold text-sm mb-2">🏨 Madinah Hotel</h4>
+          <p class="text-sm text-[var(--ink-soft)]">${p.madinahHotel}</p>
+        </div>
+        <div class="bg-white border border-[#eee6d2] rounded-xl p-5">
+          <h4 class="font-semibold text-sm mb-2">🛏️ Room Type</h4>
+          <p class="text-sm text-[var(--ink-soft)]">Double / Twin sharing (upgrade available)</p>
+        </div>
+        <div class="bg-white border border-[#eee6d2] rounded-xl p-5">
+          <h4 class="font-semibold text-sm mb-2">✈️ Flight Details</h4>
+          <p class="text-sm text-[var(--ink-soft)]">${p.flights?'Return economy flights, demo carrier — see Flights page':'Not included — book separately on the Flights page'}</p>
+        </div>
+        <div class="bg-white border border-[#eee6d2] rounded-xl p-5">
+          <h4 class="font-semibold text-sm mb-2">🚐 Transportation</h4>
+          <p class="text-sm text-[var(--ink-soft)]">${p.transport?'Airport transfers and inter-city travel included':'Available as an add-on'}</p>
+        </div>
+        <div class="bg-white border border-[#eee6d2] rounded-xl p-5">
+          <h4 class="font-semibold text-sm mb-2">🍽️ Meals</h4>
+          <p class="text-sm text-[var(--ink-soft)]">${p.meals}</p>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div>
+          <h4 class="font-semibold text-sm mb-3">✅ What's Included</h4>
+          <ul class="space-y-2 text-sm text-[var(--ink-soft)]">${p.features.map(f=>`<li class="flex gap-2"><span class="text-[var(--emerald-700)]">✓</span>${f}</li>`).join('')}</ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-sm mb-3">❌ What's Not Included</h4>
+          <ul class="space-y-2 text-sm text-[var(--ink-soft)]">
+            <li class="flex gap-2"><span class="text-red-400">✕</span>Umrah visa fees</li>
+            <li class="flex gap-2"><span class="text-red-400">✕</span>Personal expenses &amp; gifts</li>
+            <li class="flex gap-2"><span class="text-red-400">✕</span>Travel insurance</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-[var(--ivory-2)] border border-[#eee6d2] rounded-xl p-5 text-sm text-[var(--ink-soft)] leading-relaxed">
+        <h4 class="font-semibold text-sm mb-2 text-[var(--ink)]">ℹ️ Important Information</h4>
+        Prices are per person based on double occupancy and shown in demo currency. Passport validity, visa and vaccination requirements are the traveller's responsibility and should be confirmed with official sources closer to departure.
+      </div>
+    </div>
+
+    <aside class="lg:col-span-1">
+      <div class="bg-white border border-[#eee6d2] rounded-2xl card-shadow p-6 sticky top-24">
+        <p class="text-xs uppercase text-[var(--ink-soft)] tracking-wide">Starting from</p>
+        <p class="font-display text-3xl text-[var(--emerald-900)] mb-1">${p.price?money(p.price):'Custom Quote'}</p>
+        <p class="text-xs text-[var(--ink-soft)] mb-5">per person, demo pricing</p>
+        <button data-action="book-package" data-id="${p.id}" class="btn-primary w-full py-3 rounded-lg mb-3">Book This Package</button>
+        <a data-nav="support" class="text-xs font-semibold text-center block">Have questions? Contact support</a>
+      </div>
+    </aside>
+  </section>`;
+}
+
+/* ================= HOTELS ================= */
+function pageHotels(){
+  return `
+  <section class="pt-14 pb-8 bg-[var(--emerald-950)]">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <p class="eyebrow text-[var(--gold-400)] mb-2">Stay Close to the Haram</p>
+      <h1 class="font-display text-white text-3xl lg:text-4xl">Hotels in Makkah &amp; Madinah</h1>
+    </div>
+  </section>
+  <section class="max-w-7xl mx-auto px-5 lg:px-8 -mt-8 relative z-10">
+    <div class="bg-white rounded-2xl card-shadow p-6 grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">City</label>
+        <select class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"><option>Makkah</option><option>Madinah</option></select></div>
+      <div><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Check-in</label>
+        <input type="date" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"></div>
+      <div><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Check-out</label>
+        <input type="date" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"></div>
+      <div><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Guests</label>
+        <input type="number" value="2" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"></div>
+      <div class="flex items-end"><button class="btn-emerald w-full py-2.5 rounded-lg text-sm">Search Hotels</button></div>
+    </div>
+  </section>
+  <section class="max-w-7xl mx-auto px-5 lg:px-8 mt-12 mb-24">
+    <h2 class="font-display text-2xl mb-6">Makkah</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">${HOTELS.filter(h=>h.city==='Makkah').map(hotelDetailCard).join('')}</div>
+    <h2 class="font-display text-2xl mb-6">Madinah</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">${HOTELS.filter(h=>h.city==='Madinah').map(hotelDetailCard).join('')}</div>
+  </section>`;
+}
+function hotelDetailCard(h){
+  return `
+  <div class="bg-white rounded-xl overflow-hidden border border-[#eee6d2] card-shadow transition-base">
+    <div class="h-44 overflow-hidden"><img src="${h.img}" class="w-full h-full object-cover"/></div>
+    <div class="p-5">
+      <p class="text-[10px] font-semibold text-[var(--gold-500)] uppercase mb-1">${h.distance}</p>
+      <h4 class="font-semibold text-sm mb-1">${h.name}</h4>
+      <p class="text-xs text-[var(--ink-soft)] mb-2">${stars(h.rating)} · ${h.room}</p>
+      <div class="flex flex-wrap gap-1.5 mb-4">${h.facilities.slice(0,3).map(f=>`<span class="text-[10px] bg-[var(--ivory-2)] px-2 py-1 rounded-full">${f}</span>`).join('')}</div>
+      <div class="flex items-center justify-between pt-3 border-t border-[#f0ead9]">
+        <p class="font-display text-lg text-[var(--emerald-900)]">${money(h.price)}<span class="text-[10px] font-sans text-[var(--ink-soft)]">/night</span></p>
+        <div class="flex gap-2">
+          <button data-action="view-hotel" data-id="${h.id}" class="text-xs font-semibold px-3 py-2 rounded-lg border border-[var(--emerald-900)]">View Hotel</button>
+          <button data-action="book-hotel" data-id="${h.id}" class="btn-primary text-xs px-3 py-2 rounded-lg">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function pageHotelDetail(){
+  const h = HOTELS.find(x=>x.id===state.params.id) || HOTELS[0];
+  return `
+  <section class="relative h-[360px]">
+    <img src="${h.img}" class="w-full h-full object-cover"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-[var(--emerald-950)] to-transparent"></div>
+    <div class="absolute bottom-0 left-0 right-0 max-w-7xl mx-auto px-5 lg:px-8 pb-8">
+      <span class="badge bg-[var(--gold-500)] text-[var(--emerald-950)] mb-3 inline-block">${h.city}</span>
+      <h1 class="font-display text-white text-3xl">${h.name}</h1>
+      <p class="text-white/70 text-sm mt-1">${stars(h.rating)} · ${h.distance}</p>
+    </div>
+  </section>
+  <section class="max-w-7xl mx-auto px-5 lg:px-8 mt-10 grid lg:grid-cols-3 gap-10 mb-24">
+    <div class="lg:col-span-2 space-y-8">
+      <div class="grid grid-cols-3 gap-3">
+        <img src="${IMG.hotel1}" class="rounded-lg h-28 w-full object-cover"><img src="${IMG.hotel2}" class="rounded-lg h-28 w-full object-cover"><img src="${IMG.hotel3}" class="rounded-lg h-28 w-full object-cover">
+      </div>
+      <p class="text-[var(--ink-soft)] leading-relaxed">${h.desc}</p>
+      <div>
+        <h4 class="font-semibold text-sm mb-3">Facilities</h4>
+        <div class="flex flex-wrap gap-2">${h.facilities.map(f=>`<span class="text-xs bg-[var(--ivory-2)] px-3 py-1.5 rounded-full">${f}</span>`).join('')}</div>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm mb-3">Rooms</h4>
+        <div class="bg-white border border-[#eee6d2] rounded-xl p-4 flex justify-between items-center">
+          <div><p class="font-medium text-sm">${h.room}</p><p class="text-xs text-[var(--ink-soft)]">Sleeps 2 · Free cancellation</p></div>
+          <p class="font-display text-[var(--emerald-900)]">${money(h.price)}/night</p>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm mb-3">Reviews</h4>
+        <div class="space-y-3">${REVIEWS.slice(0,2).map(r=>`<div class="bg-[var(--ivory-2)] rounded-lg p-4"><p class="text-[var(--gold-500)] text-xs mb-1">${stars(r.rating)}</p><p class="text-sm text-[var(--ink-soft)]">"${r.text}"</p></div>`).join('')}</div>
+      </div>
+    </div>
+    <aside>
+      <div class="bg-white border border-[#eee6d2] rounded-2xl card-shadow p-6 sticky top-24">
+        <p class="font-display text-2xl text-[var(--emerald-900)]">${money(h.price)}<span class="text-xs font-sans text-[var(--ink-soft)]">/night</span></p>
+        <div class="my-4 space-y-3">
+          <input type="date" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm" placeholder="Check-in">
+          <input type="date" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm" placeholder="Check-out">
+        </div>
+        <button data-action="book-hotel" data-id="${h.id}" class="btn-primary w-full py-3 rounded-lg">Book Now</button>
+      </div>
+    </aside>
+  </section>`;
+}
+
+/* ================= FLIGHTS ================= */
+function doFlightSearch(){
+  const from = document.getElementById('flight-from')?.value || state.flightSearch.from;
+  const to = document.getElementById('flight-to')?.value || state.flightSearch.to;
+  state.flightSearch.from = from; state.flightSearch.to = to;
+  state.flightSearch.results = genFlights(from, to);
+  render();
+}
+function pageFlights(){
+  const fs = state.flightSearch;
+  return `
+  <section class="pt-14 pb-8 bg-[var(--emerald-950)]">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <p class="eyebrow text-[var(--gold-400)] mb-2">Fly to the Holy Cities</p>
+      <h1 class="font-display text-white text-3xl lg:text-4xl">Flight Booking</h1>
+      <p class="text-white/50 text-xs mt-3 max-w-lg">Demo flight data shown below — not connected to a live airline inventory.</p>
+    </div>
+  </section>
+  <section class="max-w-6xl mx-auto px-5 lg:px-8 -mt-8 relative z-10">
+    <div class="bg-white rounded-2xl card-shadow p-6">
+      <div class="flex gap-4 mb-5 text-sm font-semibold">
+        <label class="flex items-center gap-2"><input type="radio" name="triptype" checked>Round-trip</label>
+        <label class="flex items-center gap-2"><input type="radio" name="triptype">One-way</label>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
+        <div><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">From</label>
+          <input id="flight-from" value="${fs.from}" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"></div>
+        <div class="relative"><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">To</label>
+          <input id="flight-to" value="${fs.to}" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"></div>
+        <div><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Departure</label>
+          <input type="date" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"></div>
+        <div><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Return</label>
+          <input type="date" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"></div>
+        <div><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Travellers</label>
+          <select class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"><option>1 Adult</option><option>2 Adults</option><option>2 Adults, 1 Child</option></select></div>
+        <button data-action="search-flights" class="btn-emerald py-2.5 rounded-lg text-sm">Search Flights</button>
+      </div>
+    </div>
+  </section>
+  <section class="max-w-6xl mx-auto px-5 lg:px-8 mt-10 mb-24">
+    ${fs.results ? `
+      <div class="flex items-center justify-between mb-4">
+        <p class="text-sm text-[var(--ink-soft)]">${fs.results.length} demo flights from <strong>${fs.from}</strong> to <strong>${fs.to}</strong></p>
+      </div>
+      <div class="space-y-3">
+        ${fs.results.map(f=>`
+        <div class="bg-white border border-[#eee6d2] rounded-xl p-5 flex flex-col sm:flex-row sm:items-center gap-4 justify-between card-shadow">
+          <div class="flex items-center gap-4 flex-1">
+            <div class="w-11 h-11 rounded-full bg-[var(--emerald-950)] text-[var(--gold-400)] flex items-center justify-center font-display text-sm shrink-0">${f.airline.slice(0,2).toUpperCase()}</div>
+            <div>
+              <p class="font-semibold text-sm">${f.airline} <span class="text-[10px] font-normal text-[var(--ink-soft)]">· ${f.cls}</span></p>
+              <p class="text-xs text-[var(--ink-soft)] mt-0.5">${f.dep} ${fs.from} → ${f.arr} ${fs.to} · ${f.duration} · ${f.stops}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 justify-between sm:justify-end">
+            <p class="font-display text-lg text-[var(--emerald-900)]">${money(f.price)}</p>
+            <button data-action="select-flight" data-id="${f.id}" class="btn-primary text-xs px-4 py-2.5 rounded-lg">Select</button>
+          </div>
+        </div>`).join('')}
+      </div>
+      <p class="text-xs text-[var(--ink-soft)] mt-6">* Demo data only. Real-time pricing and availability require a connected flight API.</p>
+    ` : `
+      <div class="text-center py-16 border border-dashed border-[#e2dccb] rounded-2xl">
+        <p class="text-4xl mb-3">✈️</p>
+        <p class="text-[var(--ink-soft)] text-sm">Enter your route above and search to see demo flight options.</p>
+      </div>
+    `}
+  </section>`;
+}
+
+/* ================= TRANSPORT ================= */
+function pageTransport(){
+  return `
+  <section class="pt-14 pb-8 bg-[var(--emerald-950)]">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <p class="eyebrow text-[var(--gold-400)] mb-2">Comfortable, Reliable Transfers</p>
+      <h1 class="font-display text-white text-3xl lg:text-4xl">Transportation</h1>
+    </div>
+  </section>
+  <section class="max-w-7xl mx-auto px-5 lg:px-8 mt-12 mb-24">
+    ${['Airport → Makkah','Makkah → Madinah','Madinah → Airport'].map(route=>`
+      <div class="mb-12">
+        <h2 class="font-display text-xl mb-5">${route}</h2>
+        <div class="grid sm:grid-cols-2 gap-5">
+          ${TRANSPORT.filter(t=>t.route===route).map(t=>`
+          <div class="bg-white border border-[#eee6d2] rounded-xl overflow-hidden card-shadow flex">
+            <img src="${t.img}" class="w-32 h-full object-cover shrink-0"/>
+            <div class="p-4 flex-1 flex flex-col">
+              <p class="font-semibold text-sm">${t.type}</p>
+              <p class="text-xs text-[var(--ink-soft)] mt-1 mb-3">${t.capacity}</p>
+              <div class="mt-auto flex items-center justify-between">
+                <p class="font-display text-[var(--emerald-900)]">${money(t.price)}</p>
+                <button data-action="book-transport" data-id="${t.id}" class="btn-primary text-xs px-3 py-2 rounded-lg">Book</button>
+              </div>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>`).join('')}
+  </section>`;
+}
+
+/* ================= BOOKING FLOW ================= */
+const BOOKING_STEPS = ['Select Package','Traveller Details','Travel Details','Hotel & Room','Transportation','Review Booking','Payment','Confirmation'];
+function bookingNext(){
+  syncTravellerInputs();
+  if(state.booking.step < BOOKING_STEPS.length) state.booking.step++;
+  render();
+}
+function bookingBack(){ if(state.booking.step>1) state.booking.step--; render(); }
+function syncTravellerInputs(){
+  document.querySelectorAll('[data-traveller]').forEach(inp=>{
+    const idx = +inp.getAttribute('data-idx'); const field = inp.getAttribute('data-traveller');
+    if(state.booking.travellers[idx]) state.booking.travellers[idx][field] = inp.value;
+  });
+  const td = document.getElementById('travel-date'); if(td) state.booking.travelDate = td.value;
+  const hc = document.getElementById('hotel-choice'); if(hc) state.booking.hotelChoice = hc.value;
+  const rt = document.getElementById('room-type'); if(rt) state.booking.roomType = rt.value;
+  const tr = document.getElementById('transport-choice'); if(tr) state.booking.transport = tr.value;
+}
+function confirmBooking(){
+  const ref = 'BJ-' + Math.floor(10000+Math.random()*89999);
+  state.booking.ref = ref;
+  state.bookingsDB.unshift({id:ref, pkg:(PACKAGES.find(p=>p.id===state.booking.packageId)||{}).name || 'Custom Booking', dates: state.booking.travelDate || 'TBD', hotel: state.booking.hotelChoice||'TBD', flight:'—', status:'Confirmed', payment:'Paid (Demo)'});
+  state.booking.step = 8;
+  render();
+}
+function pageBooking(){
+  const b = state.booking;
+  const p = PACKAGES.find(x=>x.id===b.packageId);
+  const step = b.step;
+  return `
+  <section class="pt-12 pb-10 bg-[var(--emerald-950)]">
+    <div class="max-w-4xl mx-auto px-5 lg:px-8">
+      <h1 class="font-display text-white text-2xl mb-6">Book Your Journey</h1>
+      <div class="flex flex-wrap items-center gap-2">
+        ${BOOKING_STEPS.map((s,i)=>`
+          <div class="flex items-center gap-2">
+            <div class="step-dot ${i+1<step?'step-done':i+1===step?'step-active':'step-pending'}">${i+1<step?'✓':i+1}</div>
+            <span class="text-[11px] text-white/60 hidden md:inline">${s}</span>
+            ${i<BOOKING_STEPS.length-1?'<span class="w-4 h-px bg-white/20 mx-1"></span>':''}
+          </div>`).join('')}
+      </div>
+    </div>
+  </section>
+  <section class="max-w-3xl mx-auto px-5 lg:px-8 mt-10 mb-24">
+    <div class="bg-white border border-[#eee6d2] rounded-2xl card-shadow p-7 lg:p-9">
+      ${bookingStepContent(step, p, b)}
+    </div>
+  </section>`;
+}
+function bookingStepContent(step, p, b){
+  if(step===1){
+    return `
+    <h2 class="font-display text-xl mb-5">Select Package</h2>
+    <div class="grid sm:grid-cols-2 gap-4 mb-7">
+      ${PACKAGES.map(pk=>`
+        <label class="border rounded-xl p-4 cursor-pointer flex gap-3 transition-base ${b.packageId===pk.id?'border-[var(--emerald-800)] bg-[var(--ivory-2)]':'border-[#eee6d2]'}" onclick="state.booking.packageId='${pk.id}'; render();">
+          <img src="${pk.img}" class="w-16 h-16 rounded-lg object-cover shrink-0"/>
+          <div><p class="font-semibold text-sm">${pk.name}</p><p class="text-xs text-[var(--ink-soft)]">${pk.category}</p><p class="text-sm font-display text-[var(--emerald-900)] mt-1">${pk.price?money(pk.price):'Custom'}</p></div>
+        </label>`).join('')}
+    </div>
+    <button data-action="booking-next" class="btn-primary px-7 py-3 rounded-lg">Continue</button>`;
+  }
+  if(step===2){
+    return `
+    <h2 class="font-display text-xl mb-5">Traveller Details</h2>
+    <div class="space-y-6 mb-7">
+      ${b.travellers.map((t,i)=>`
+        <div class="border border-[#eee6d2] rounded-xl p-5">
+          <p class="font-semibold text-sm mb-3">Traveller ${i+1}</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input data-traveller="fullName" data-idx="${i}" value="${t.fullName}" placeholder="Full Name" class="border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+            <input data-traveller="dob" data-idx="${i}" type="date" value="${t.dob}" placeholder="Date of Birth" class="border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+            <input data-traveller="nationality" data-idx="${i}" value="${t.nationality}" placeholder="Nationality" class="border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+            <input data-traveller="passport" data-idx="${i}" value="${t.passport}" placeholder="Passport Number" class="border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+            <input data-traveller="phone" data-idx="${i}" value="${t.phone}" placeholder="Phone" class="border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+            <input data-traveller="email" data-idx="${i}" value="${t.email}" placeholder="Email" class="border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+          </div>
+        </div>`).join('')}
+    </div>
+    <button data-action="add-traveller" class="text-sm font-semibold mb-7">+ Add another traveller</button>
+    <div class="flex gap-3">
+      <button data-action="booking-back" class="px-6 py-3 rounded-lg border border-[#e2dccb] text-sm font-semibold">Back</button>
+      <button data-action="booking-next" class="btn-primary px-7 py-3 rounded-lg">Continue</button>
+    </div>`;
+  }
+  if(step===3){
+    return `
+    <h2 class="font-display text-xl mb-5">Travel Details</h2>
+    <div class="grid sm:grid-cols-2 gap-4 mb-7">
+      <div><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Preferred Travel Date</label>
+        <input id="travel-date" type="date" value="${b.travelDate}" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"></div>
+      <div><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Departure City</label>
+        <input value="Karachi" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"></div>
+      <div><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Flight Class</label>
+        <select class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm"><option>Economy</option><option>Business</option></select></div>
+      <div><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Package Duration</label>
+        <input disabled value="${p?p.days+' Days':'Custom'}" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm bg-[var(--ivory-2)]"></div>
+    </div>
+    <div class="flex gap-3">
+      <button data-action="booking-back" class="px-6 py-3 rounded-lg border border-[#e2dccb] text-sm font-semibold">Back</button>
+      <button data-action="booking-next" class="btn-primary px-7 py-3 rounded-lg">Continue</button>
+    </div>`;
+  }
+  if(step===4){
+    return `
+    <h2 class="font-display text-xl mb-5">Hotel &amp; Room</h2>
+    <div class="grid sm:grid-cols-2 gap-4 mb-7">
+      <div><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Hotel</label>
+        <select id="hotel-choice" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+          ${HOTELS.map(h=>`<option ${b.hotelChoice===h.name?'selected':''}>${h.name}</option>`).join('')}
+        </select></div>
+      <div><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Room Type</label>
+        <select id="room-type" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+          <option>Double / Twin Sharing</option><option>Triple Sharing</option><option>Quad Sharing</option><option>Private Room</option>
+        </select></div>
+    </div>
+    <div class="flex gap-3">
+      <button data-action="booking-back" class="px-6 py-3 rounded-lg border border-[#e2dccb] text-sm font-semibold">Back</button>
+      <button data-action="booking-next" class="btn-primary px-7 py-3 rounded-lg">Continue</button>
+    </div>`;
+  }
+  if(step===5){
+    return `
+    <h2 class="font-display text-xl mb-5">Transportation</h2>
+    <div class="mb-7"><label class="block text-xs font-semibold text-[var(--ink-soft)] mb-1.5">Choose your transport option</label>
+      <select id="transport-choice" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+        ${TRANSPORT.map(t=>`<option>${t.route} — ${t.type} (${money(t.price)})</option>`).join('')}
+        <option>No transport needed</option>
+      </select>
+    </div>
+    <div class="flex gap-3">
+      <button data-action="booking-back" class="px-6 py-3 rounded-lg border border-[#e2dccb] text-sm font-semibold">Back</button>
+      <button data-action="booking-next" class="btn-primary px-7 py-3 rounded-lg">Continue</button>
+    </div>`;
+  }
+  if(step===6){
+    return `
+    <h2 class="font-display text-xl mb-5">Review Booking</h2>
+    <div class="space-y-3 text-sm mb-7">
+      <div class="flex justify-between border-b border-[#f0ead9] pb-2"><span class="text-[var(--ink-soft)]">Package</span><span class="font-medium">${p?p.name:'Not selected'}</span></div>
+      <div class="flex justify-between border-b border-[#f0ead9] pb-2"><span class="text-[var(--ink-soft)]">Travellers</span><span class="font-medium">${b.travellers.length}</span></div>
+      <div class="flex justify-between border-b border-[#f0ead9] pb-2"><span class="text-[var(--ink-soft)]">Travel Date</span><span class="font-medium">${b.travelDate||'TBD'}</span></div>
+      <div class="flex justify-between border-b border-[#f0ead9] pb-2"><span class="text-[var(--ink-soft)]">Hotel</span><span class="font-medium">${b.hotelChoice||'—'}</span></div>
+      <div class="flex justify-between border-b border-[#f0ead9] pb-2"><span class="text-[var(--ink-soft)]">Room Type</span><span class="font-medium">${b.roomType||'—'}</span></div>
+      <div class="flex justify-between pb-2"><span class="text-[var(--ink-soft)]">Transport</span><span class="font-medium">${b.transport||'—'}</span></div>
+    </div>
+    <div class="flex gap-3">
+      <button data-action="booking-back" class="px-6 py-3 rounded-lg border border-[#e2dccb] text-sm font-semibold">Back</button>
+      <button data-action="booking-next" class="btn-primary px-7 py-3 rounded-lg">Proceed to Payment</button>
+    </div>`;
+  }
+  if(step===7){
+    const base = p&&p.price? p.price*b.travellers.length : 900;
+    const taxes = Math.round(base*0.08);
+    return `
+    <h2 class="font-display text-xl mb-5">Payment</h2>
+    <div class="bg-[var(--ivory-2)] rounded-xl p-5 mb-6 text-sm space-y-2">
+      <div class="flex justify-between"><span class="text-[var(--ink-soft)]">Package (${b.travellers.length} traveller${b.travellers.length>1?'s':''})</span><span>${money(base)}</span></div>
+      <div class="flex justify-between"><span class="text-[var(--ink-soft)]">Hotel &amp; Room</span><span>Included</span></div>
+      <div class="flex justify-between"><span class="text-[var(--ink-soft)]">Transportation</span><span>Included</span></div>
+      <div class="flex justify-between"><span class="text-[var(--ink-soft)]">Taxes &amp; Fees</span><span>${money(taxes)}</span></div>
+      <div class="flex justify-between font-semibold text-base pt-2 border-t border-[#e2dccb]"><span>Total</span><span class="text-[var(--emerald-900)]">${money(base+taxes)}</span></div>
+    </div>
+    <div class="mb-6">
+      <p class="text-xs font-semibold text-[var(--ink-soft)] mb-2">Payment Method (Demo)</p>
+      <div class="grid grid-cols-3 gap-3">
+        ${['Card','Bank Transfer','Wallet'].map((m,i)=>`<label class="border rounded-lg p-3 text-center text-xs font-semibold cursor-pointer ${i===0?'border-[var(--emerald-800)] bg-[var(--ivory-2)]':'border-[#eee6d2]'}">${m}</label>`).join('')}
+      </div>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-3 mb-6">
+      <input placeholder="Card Number (demo)" class="border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm sm:col-span-2">
+      <input placeholder="MM/YY" class="border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+      <input placeholder="CVC" class="border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+    </div>
+    <p class="text-xs text-[var(--ink-soft)] mb-6">This is a simulated checkout. No real payment will be processed.</p>
+    <div class="flex gap-3">
+      <button data-action="booking-back" class="px-6 py-3 rounded-lg border border-[#e2dccb] text-sm font-semibold">Back</button>
+      <button data-action="booking-confirm" class="btn-primary px-7 py-3 rounded-lg">Confirm &amp; Pay (Demo)</button>
+    </div>`;
+  }
+  if(step===8){
+    return `
+    <div class="text-center py-6">
+      <div class="w-16 h-16 rounded-full bg-[var(--emerald-900)] text-[var(--gold-400)] flex items-center justify-center text-2xl mx-auto mb-5">✓</div>
+      <h2 class="font-display text-2xl mb-2">Booking Confirmed</h2>
+      <p class="text-[var(--ink-soft)] text-sm mb-6">Your reference number is</p>
+      <p class="font-display text-2xl text-[var(--emerald-900)] tracking-wide mb-8">${b.ref}</p>
+      <p class="text-xs text-[var(--ink-soft)] mb-8 max-w-sm mx-auto">This is a demo confirmation — no real booking, flight or payment has occurred. In production this step would connect to live booking and payment systems.</p>
+      <div class="flex gap-3 justify-center">
+        <a data-nav="dashboard" class="btn-primary px-6 py-3 rounded-lg text-sm">Go to Dashboard</a>
+        <a data-nav="home" class="px-6 py-3 rounded-lg border border-[#e2dccb] text-sm font-semibold">Back to Home</a>
+      </div>
+    </div>`;
+  }
+}
+
+/* ================= DASHBOARD ================= */
+function pageDashboard(){
+  const tab = state.params.tab || 'overview';
+  const tabs = [['overview','Overview'],['bookings','My Bookings'],['trips','Upcoming Trips'],['payments','Payments'],['travellers','Traveller Info'],['documents','Documents'],['profile','Profile'],['support','Support']];
+  return `
+  <section class="pt-12 pb-8 bg-[var(--emerald-950)]">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <p class="eyebrow text-[var(--gold-400)] mb-2">Welcome back</p>
+      <h1 class="font-display text-white text-3xl">Your Dashboard</h1>
+    </div>
+  </section>
+  <section class="max-w-7xl mx-auto px-5 lg:px-8 mt-8 mb-24 grid lg:grid-cols-4 gap-8">
+    <aside class="lg:col-span-1">
+      <div class="bg-white border border-[#eee6d2] rounded-xl overflow-hidden card-shadow">
+        ${tabs.map(t=>`<button data-action="go-dashboard-tab" data-id="${t[0]}" class="w-full text-left px-5 py-3.5 text-sm font-medium border-b border-[#f0ead9] last:border-0 ${tab===t[0]?'tab-active':'tab-inactive'}">${t[1]}</button>`).join('')}
+      </div>
+    </aside>
+    <div class="lg:col-span-3">${dashboardTab(tab)}</div>
+  </section>`;
+}
+function dashboardTab(tab){
+  if(tab==='overview'){
+    return `
+    <div class="grid sm:grid-cols-3 gap-5 mb-8">
+      ${[['Active Bookings', state.bookingsDB.length],['Upcoming Trips','1'],['Documents on File','3']].map(s=>`
+      <div class="bg-white border border-[#eee6d2] rounded-xl p-5 card-shadow"><p class="text-xs text-[var(--ink-soft)] mb-1">${s[0]}</p><p class="font-display text-2xl text-[var(--emerald-900)]">${s[1]}</p></div>`).join('')}
+    </div>
+    <h3 class="font-display text-lg mb-4">Recent Bookings</h3>
+    ${bookingsTable(state.bookingsDB)}`;
+  }
+  if(tab==='bookings') return `<h3 class="font-display text-lg mb-4">My Bookings</h3>${bookingsTable(state.bookingsDB)}`;
+  if(tab==='trips') return `<h3 class="font-display text-lg mb-4">Upcoming Trips</h3>${bookingsTable(state.bookingsDB.filter(b=>b.status==='Confirmed'))}`;
+  if(tab==='payments') return `<h3 class="font-display text-lg mb-4">Payments</h3>${bookingsTable(state.bookingsDB, true)}`;
+  if(tab==='travellers') return `<h3 class="font-display text-lg mb-4">Traveller Information</h3>
+    <div class="bg-white border border-[#eee6d2] rounded-xl p-6 space-y-3 text-sm">
+      ${state.booking.travellers.map(t=>`<div class="flex justify-between border-b border-[#f0ead9] pb-2"><span>${t.fullName||'Unnamed traveller'}</span><span class="text-[var(--ink-soft)]">${t.passport||'No passport on file'}</span></div>`).join('') || '<p class="text-[var(--ink-soft)]">No traveller details on file yet — add them during booking.</p>'}
+    </div>`;
+  if(tab==='documents') return `<h3 class="font-display text-lg mb-4">Documents</h3>
+    <div class="grid sm:grid-cols-3 gap-4">
+      ${['Passport Copy','Umrah Visa','Vaccination Certificate'].map(d=>`<div class="bg-white border border-dashed border-[#e2dccb] rounded-xl p-6 text-center"><p class="text-2xl mb-2">📄</p><p class="text-sm font-medium mb-3">${d}</p><button class="text-xs font-semibold underline">Upload</button></div>`).join('')}
+    </div>`;
+  if(tab==='profile') return `<h3 class="font-display text-lg mb-4">Profile</h3>
+    <div class="bg-white border border-[#eee6d2] rounded-xl p-6 grid sm:grid-cols-2 gap-4">
+      <input placeholder="Full Name" class="border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+      <input placeholder="Email" class="border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+      <input placeholder="Phone" class="border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+      <input placeholder="Country" class="border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+      <button class="btn-emerald px-5 py-2.5 rounded-lg text-sm sm:col-span-2 w-max">Save Changes</button>
+    </div>`;
+  if(tab==='support') return pageSupport(true);
+}
+function bookingsTable(list, paymentsView){
+  if(!list.length) return `<p class="text-sm text-[var(--ink-soft)]">No bookings yet.</p>`;
+  return `<div class="bg-white border border-[#eee6d2] rounded-xl overflow-hidden card-shadow overflow-x-auto">
+    <table class="w-full text-sm min-w-[600px]">
+      <thead class="bg-[var(--ivory-2)] text-xs uppercase text-[var(--ink-soft)]"><tr>
+        <th class="text-left px-5 py-3">Booking ID</th><th class="text-left px-5 py-3">Package</th><th class="text-left px-5 py-3">Dates</th>
+        <th class="text-left px-5 py-3">Hotel</th><th class="text-left px-5 py-3">${paymentsView?'Payment':'Status'}</th>
+      </tr></thead>
+      <tbody>${list.map(b=>`<tr class="border-t border-[#f0ead9]">
+        <td class="px-5 py-3 font-medium">${b.id}</td><td class="px-5 py-3">${b.pkg}</td><td class="px-5 py-3">${b.dates}</td><td class="px-5 py-3">${b.hotel}</td>
+        <td class="px-5 py-3"><span class="badge ${(paymentsView?b.payment:b.status).includes('Paid')||b.status==='Confirmed'?'bg-[var(--emerald-800)] text-white':'bg-[var(--gold-300)] text-[var(--emerald-950)]'}">${paymentsView?b.payment:b.status}</span></td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+}
+
+/* ================= ADMIN ================= */
+function pageAdmin(){
+  const tab = state.params.tab || 'overview';
+  const tabs = [['overview','Overview'],['packages','Packages'],['hotels','Hotels'],['flights','Flights'],['transport','Transportation'],['bookings','Bookings'],['customers','Customers'],['payments','Payments']];
+  return `
+  <section class="pt-12 pb-8 bg-[var(--emerald-950)]">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <p class="eyebrow text-[var(--gold-400)] mb-2">Operations</p>
+      <h1 class="font-display text-white text-3xl">Admin Dashboard</h1>
+    </div>
+  </section>
+  <section class="max-w-7xl mx-auto px-5 lg:px-8 mt-8 mb-24 grid lg:grid-cols-4 gap-8">
+    <aside class="lg:col-span-1">
+      <div class="bg-white border border-[#eee6d2] rounded-xl overflow-hidden card-shadow">
+        ${tabs.map(t=>`<button data-action="go-admin-tab" data-id="${t[0]}" class="w-full text-left px-5 py-3.5 text-sm font-medium border-b border-[#f0ead9] last:border-0 ${tab===t[0]?'tab-active':'tab-inactive'}">${t[1]}</button>`).join('')}
+      </div>
+    </aside>
+    <div class="lg:col-span-3">${adminTab(tab)}</div>
+  </section>`;
+}
+function adminTab(tab){
+  if(tab==='overview'){
+    const stats = [['Total Bookings', state.bookingsDB.length+128],['Total Customers','842'],['Revenue', money(214500)],['Pending Bookings', state.bookingsDB.filter(b=>b.status==='Pending').length],['Upcoming Trips','37']];
+    return `<div class="grid sm:grid-cols-3 gap-5">
+      ${stats.map(s=>`<div class="bg-white border border-[#eee6d2] rounded-xl p-5 card-shadow"><p class="text-xs text-[var(--ink-soft)] mb-1">${s[0]}</p><p class="font-display text-2xl text-[var(--emerald-900)]">${s[1]}</p></div>`).join('')}
+    </div>
+    <h3 class="font-display text-lg mt-8 mb-4">Recent Bookings</h3>
+    ${bookingsTable(state.bookingsDB)}`;
+  }
+  if(tab==='packages'){
+    return `
+    <div class="flex justify-between items-center mb-5"><h3 class="font-display text-lg">Manage Packages</h3>
+      <button data-action="admin-add-pkg" class="btn-primary px-4 py-2.5 rounded-lg text-sm">+ Add Package</button></div>
+    <div class="bg-white border border-[#eee6d2] rounded-xl overflow-hidden card-shadow overflow-x-auto">
+      <table class="w-full text-sm min-w-[640px]">
+        <thead class="bg-[var(--ivory-2)] text-xs uppercase text-[var(--ink-soft)]"><tr>
+          <th class="text-left px-5 py-3">Name</th><th class="text-left px-5 py-3">Duration</th><th class="text-left px-5 py-3">Price</th><th class="text-left px-5 py-3">Actions</th>
+        </tr></thead>
+        <tbody>${state.adminPackages.map(p=>`<tr class="border-t border-[#f0ead9]">
+          <td class="px-5 py-3 font-medium">${p.name}</td><td class="px-5 py-3">${p.category}</td><td class="px-5 py-3">${p.price?money(p.price):'Custom'}</td>
+          <td class="px-5 py-3 flex gap-2"><button class="text-xs font-semibold underline">Edit</button><button data-action="admin-delete-pkg" data-id="${p.id}" class="text-xs font-semibold text-red-500 underline">Delete</button></td>
+        </tr>`).join('')}</tbody>
+      </table></div>`;
+  }
+  if(tab==='hotels'){
+    return `<h3 class="font-display text-lg mb-5">Manage Hotels &amp; Rooms</h3>
+    <div class="bg-white border border-[#eee6d2] rounded-xl overflow-hidden card-shadow overflow-x-auto">
+      <table class="w-full text-sm min-w-[600px]">
+        <thead class="bg-[var(--ivory-2)] text-xs uppercase text-[var(--ink-soft)]"><tr><th class="text-left px-5 py-3">Hotel</th><th class="text-left px-5 py-3">City</th><th class="text-left px-5 py-3">Price/night</th><th class="text-left px-5 py-3">Actions</th></tr></thead>
+        <tbody>${HOTELS.map(h=>`<tr class="border-t border-[#f0ead9]"><td class="px-5 py-3 font-medium">${h.name}</td><td class="px-5 py-3">${h.city}</td><td class="px-5 py-3">${money(h.price)}</td>
+        <td class="px-5 py-3 flex gap-2"><button class="text-xs font-semibold underline">Edit</button><button class="text-xs font-semibold text-red-500 underline">Delete</button></td></tr>`).join('')}</tbody>
+      </table></div>`;
+  }
+  if(tab==='flights'){
+    return `<h3 class="font-display text-lg mb-5">Demo Flight Inventory</h3>
+    <div class="bg-white border border-[#eee6d2] rounded-xl overflow-hidden card-shadow overflow-x-auto">
+      <table class="w-full text-sm min-w-[600px]">
+        <thead class="bg-[var(--ivory-2)] text-xs uppercase text-[var(--ink-soft)]"><tr><th class="text-left px-5 py-3">Airline</th><th class="text-left px-5 py-3">Class</th><th class="text-left px-5 py-3">Base Price</th><th class="text-left px-5 py-3">Actions</th></tr></thead>
+        <tbody>${AIRLINES.map((a,i)=>`<tr class="border-t border-[#f0ead9]"><td class="px-5 py-3 font-medium">${a}</td><td class="px-5 py-3">${i<3?'Economy':'Business'}</td><td class="px-5 py-3">${money(410+i*65)}</td>
+        <td class="px-5 py-3 flex gap-2"><button class="text-xs font-semibold underline">Edit</button></td></tr>`).join('')}</tbody>
+      </table></div>`;
+  }
+  if(tab==='transport'){
+    return `<h3 class="font-display text-lg mb-5">Manage Vehicles &amp; Pricing</h3>
+    <div class="bg-white border border-[#eee6d2] rounded-xl overflow-hidden card-shadow overflow-x-auto">
+      <table class="w-full text-sm min-w-[600px]">
+        <thead class="bg-[var(--ivory-2)] text-xs uppercase text-[var(--ink-soft)]"><tr><th class="text-left px-5 py-3">Route</th><th class="text-left px-5 py-3">Vehicle</th><th class="text-left px-5 py-3">Price</th><th class="text-left px-5 py-3">Actions</th></tr></thead>
+        <tbody>${TRANSPORT.map(t=>`<tr class="border-t border-[#f0ead9]"><td class="px-5 py-3">${t.route}</td><td class="px-5 py-3 font-medium">${t.type}</td><td class="px-5 py-3">${money(t.price)}</td>
+        <td class="px-5 py-3 flex gap-2"><button class="text-xs font-semibold underline">Edit</button></td></tr>`).join('')}</tbody>
+      </table></div>`;
+  }
+  if(tab==='bookings'){
+    return `<h3 class="font-display text-lg mb-5">All Bookings</h3>${bookingsTable(state.bookingsDB)}
+    <p class="text-xs text-[var(--ink-soft)] mt-4">Use Edit actions (demo) to approve, cancel, or update booking status.</p>`;
+  }
+  if(tab==='customers'){
+    return `<h3 class="font-display text-lg mb-5">Customers</h3>
+    <div class="bg-white border border-[#eee6d2] rounded-xl overflow-hidden card-shadow overflow-x-auto">
+      <table class="w-full text-sm min-w-[500px]">
+        <thead class="bg-[var(--ivory-2)] text-xs uppercase text-[var(--ink-soft)]"><tr><th class="text-left px-5 py-3">Name</th><th class="text-left px-5 py-3">Email</th><th class="text-left px-5 py-3">Bookings</th></tr></thead>
+        <tbody>${['Ahmed Raza','Fatima Siddiqui','Yusuf Khan'].map((n,i)=>`<tr class="border-t border-[#f0ead9]"><td class="px-5 py-3 font-medium">${n}</td><td class="px-5 py-3">${n.split(' ')[0].toLowerCase()}@example.com</td><td class="px-5 py-3">${i+1}</td></tr>`).join('')}</tbody>
+      </table></div>`;
+  }
+  if(tab==='payments'){
+    return `<h3 class="font-display text-lg mb-5">Payments</h3>${bookingsTable(state.bookingsDB, true)}`;
+  }
+}
+
+/* ================= LOGIN / SIGNUP ================= */
+function pageLogin(){
+  return `
+  <section class="min-h-[70vh] flex items-center justify-center py-16 px-5">
+    <div class="max-w-md w-full bg-white border border-[#eee6d2] rounded-2xl card-shadow p-8">
+      <h1 class="font-display text-2xl mb-1">Welcome Back</h1>
+      <p class="text-sm text-[var(--ink-soft)] mb-6">Log in to manage your bookings and journey.</p>
+      <div class="space-y-4">
+        <input placeholder="Email Address" class="w-full border border-[#e2dccb] rounded-lg px-3 py-3 text-sm">
+        <input type="password" placeholder="Password" class="w-full border border-[#e2dccb] rounded-lg px-3 py-3 text-sm">
+        <div class="flex justify-between text-xs"><label class="flex items-center gap-2"><input type="checkbox">Remember me</label><a data-nav="login" class="font-semibold">Forgot password?</a></div>
+        <button data-action="login-submit" class="btn-primary w-full py-3 rounded-lg">Log In</button>
+      </div>
+      <p class="text-center text-sm text-[var(--ink-soft)] mt-6">New to Bayt Journey? <a data-nav="signup" class="font-semibold text-[var(--emerald-900)]">Create an account</a></p>
+    </div>
+  </section>`;
+}
+function pageSignup(){
+  return `
+  <section class="min-h-[70vh] flex items-center justify-center py-16 px-5">
+    <div class="max-w-md w-full bg-white border border-[#eee6d2] rounded-2xl card-shadow p-8">
+      <h1 class="font-display text-2xl mb-1">Create Your Account</h1>
+      <p class="text-sm text-[var(--ink-soft)] mb-6">Begin planning your journey to the sacred house.</p>
+      <div class="space-y-4">
+        <input placeholder="Full Name" class="w-full border border-[#e2dccb] rounded-lg px-3 py-3 text-sm">
+        <input placeholder="Email Address" class="w-full border border-[#e2dccb] rounded-lg px-3 py-3 text-sm">
+        <input placeholder="Phone Number" class="w-full border border-[#e2dccb] rounded-lg px-3 py-3 text-sm">
+        <input type="password" placeholder="Password" class="w-full border border-[#e2dccb] rounded-lg px-3 py-3 text-sm">
+        <button data-action="signup-submit" class="btn-primary w-full py-3 rounded-lg">Create Account</button>
+      </div>
+      <p class="text-xs text-[var(--ink-soft)] mt-4">A verification email would be sent to confirm your address in a live environment.</p>
+      <p class="text-center text-sm text-[var(--ink-soft)] mt-6">Already have an account? <a data-nav="login" class="font-semibold text-[var(--emerald-900)]">Log in</a></p>
+    </div>
+  </section>`;
+}
+
+/* ================= SUPPORT ================= */
+function pageSupport(embedded){
+  return `
+  ${embedded?'':`<section class="pt-14 pb-8 bg-[var(--emerald-950)]"><div class="max-w-7xl mx-auto px-5 lg:px-8"><p class="eyebrow text-[var(--gold-400)] mb-2">We're Here to Help</p><h1 class="font-display text-white text-3xl lg:text-4xl">Contact &amp; Support</h1></div></section>`}
+  <section class="max-w-6xl mx-auto px-5 lg:px-8 ${embedded?'':'mt-12 mb-24'}">
+    <div class="grid sm:grid-cols-3 gap-5 mb-10">
+      <div class="bg-white border border-[#eee6d2] rounded-xl p-6 text-center card-shadow"><p class="text-2xl mb-2">💬</p><p class="font-semibold text-sm mb-1">WhatsApp</p><p class="text-xs text-[var(--ink-soft)]">+92 300 1234567</p></div>
+      <div class="bg-white border border-[#eee6d2] rounded-xl p-6 text-center card-shadow"><p class="text-2xl mb-2">📞</p><p class="font-semibold text-sm mb-1">Phone Support</p><p class="text-xs text-[var(--ink-soft)]">+92 21 111 222 333</p></div>
+      <div class="bg-white border border-[#eee6d2] rounded-xl p-6 text-center card-shadow"><p class="text-2xl mb-2">✉️</p><p class="font-semibold text-sm mb-1">Email</p><p class="text-xs text-[var(--ink-soft)]">hello@baytjourney.com</p></div>
+    </div>
+    <div class="bg-white border border-[#eee6d2] rounded-2xl card-shadow p-7 max-w-2xl">
+      <h3 class="font-display text-lg mb-4">Send Us a Message</h3>
+      <div class="grid sm:grid-cols-2 gap-4 mb-4">
+        <input placeholder="Full Name" class="border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+        <input placeholder="Email" class="border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm">
+      </div>
+      <textarea placeholder="Your message" rows="4" class="w-full border border-[#e2dccb] rounded-lg px-3 py-2.5 text-sm mb-4"></textarea>
+      <button class="btn-emerald px-6 py-3 rounded-lg text-sm">Send Message</button>
+    </div>
+  </section>`;
+}
+
+/* ================= FAQ ================= */
+function pageFaq(){
+  return `
+  <section class="pt-14 pb-8 bg-[var(--emerald-950)]"><div class="max-w-7xl mx-auto px-5 lg:px-8"><p class="eyebrow text-[var(--gold-400)] mb-2">Answers</p><h1 class="font-display text-white text-3xl lg:text-4xl">Frequently Asked Questions</h1></div></section>
+  <section class="max-w-4xl mx-auto px-5 lg:px-8 mt-12 mb-24 space-y-10">
+    ${Object.entries(FAQS).map(([cat,list])=>`
+      <div><h2 class="font-display text-xl mb-4">${cat}</h2>${faqAccordion(list)}</div>`).join('')}
+  </section>`;
+}
+
+/* ================= UMRAH GUIDE ================= */
+function pageGuide(){
+  return `
+  <section class="pt-14 pb-8 bg-[var(--emerald-950)]"><div class="max-w-7xl mx-auto px-5 lg:px-8"><p class="eyebrow text-[var(--gold-400)] mb-2">For First-Time &amp; Returning Pilgrims</p><h1 class="font-display text-white text-3xl lg:text-4xl">The Umrah Guide</h1></div></section>
+  <section class="max-w-5xl mx-auto px-5 lg:px-8 mt-12 mb-24 space-y-14">
+    <div class="bg-[var(--ivory-2)] border border-[#eee6d2] rounded-xl p-5 text-sm text-[var(--ink-soft)]">This guide offers general, practical orientation only. For religious rulings and the correct performance of the rites, please consult a qualified scholar or your Umrah group leader.</div>
+
+    <div>
+      <h2 class="font-display text-2xl mb-5">Steps of Umrah</h2>
+      <div class="space-y-3">
+        ${['Enter the state of Ihram at the designated Miqat','Perform Tawaf — seven circuits around the Kaaba','Perform Sa\'i — walking between Safa and Marwah','Conclude with Halq or Taqsir (shaving or trimming the hair)'].map((s,i)=>`
+        <div class="flex gap-4 items-start bg-white border border-[#eee6d2] rounded-lg p-4"><div class="step-dot step-done shrink-0">${i+1}</div><p class="text-sm text-[var(--ink-soft)] pt-1">${s}</p></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-6">
+      <div class="bg-white border border-[#eee6d2] rounded-xl p-6">
+        <h3 class="font-semibold mb-3">🎒 What to Pack</h3>
+        <ul class="text-sm text-[var(--ink-soft)] space-y-1.5 list-disc list-inside">
+          <li>Ihram garments (for men) and modest travel clothing</li>
+          <li>Comfortable, easy-to-remove sandals</li>
+          <li>Prayer mat and personal Qur'an or app</li>
+          <li>Unscented toiletries</li>
+          <li>Copies of passport, visa and medical documents</li>
+        </ul>
+      </div>
+      <div class="bg-white border border-[#eee6d2] rounded-xl p-6">
+        <h3 class="font-semibold mb-3">🧳 Important Travel Information</h3>
+        <ul class="text-sm text-[var(--ink-soft)] space-y-1.5 list-disc list-inside">
+          <li>Confirm current visa and health requirements before travel</li>
+          <li>Keep your passport and Umrah permit accessible at all times</li>
+          <li>Note your hotel address and emergency contacts</li>
+          <li>Stay hydrated, especially during warmer months</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="font-display text-2xl mb-4">Umrah FAQs</h2>
+      ${faqAccordion(FAQS['Documents'].concat(FAQS['Transportation']))}
+    </div>
+  </section>`;
+}
+
+/* ================= ABOUT / LEGAL ================= */
+function pageAbout(){
+  return `
+  <section class="pt-14 pb-8 bg-[var(--emerald-950)]"><div class="max-w-7xl mx-auto px-5 lg:px-8"><p class="eyebrow text-[var(--gold-400)] mb-2">Our Story</p><h1 class="font-display text-white text-3xl lg:text-4xl">About Bayt Journey</h1></div></section>
+  <section class="max-w-4xl mx-auto px-5 lg:px-8 mt-12 mb-24">
+    <p class="text-[var(--ink-soft)] leading-relaxed mb-6">Bayt Journey was founded to bring the same care and clarity to Umrah travel that pilgrims bring to their worship — a single, trustworthy place to arrange packages, flights, hotels and transportation, without the usual scattering across a dozen agents and platforms.</p>
+    <p class="text-[var(--ink-soft)] leading-relaxed">Every hotel is chosen for its proximity to the Haram, every itinerary is built to leave room for worship rather than rush through it, and our support team remains reachable throughout your trip — not just before you book.</p>
+  </section>`;
+}
+function pageLegal(){
+  const titles = {terms:'Terms & Conditions', privacy:'Privacy Policy', cancellation:'Cancellation Policy'};
+  const title = titles[state.route];
+  return `
+  <section class="pt-14 pb-8 bg-[var(--emerald-950)]"><div class="max-w-7xl mx-auto px-5 lg:px-8"><h1 class="font-display text-white text-3xl">${title}</h1></div></section>
+  <section class="max-w-3xl mx-auto px-5 lg:px-8 mt-12 mb-24 text-sm text-[var(--ink-soft)] leading-relaxed space-y-4">
+    <p>This is placeholder legal copy for the Bayt Journey demo platform. In a live deployment, this page would contain the finalised, legally reviewed ${title.toLowerCase()} governing bookings, payments, data handling and cancellations.</p>
+    <p>No real bookings, payments or personal data submitted through this demo are processed or stored beyond the current browser session.</p>
+  </section>`;
+}
+</script>
+</body>
+</html>
